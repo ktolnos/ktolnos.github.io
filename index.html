@@ -10,567 +10,362 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ktolnos.github.io/">
   <meta property="og:image" content="https://ktolnos.github.io/images/image.png">
-  <meta name="theme-color" content="#f3efe8">
+  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
   <title>Evgenii Opryshko</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
+
   <style>
     :root {
-      color-scheme: light;
-      --ink: #22201c;
-      --muted: #6d675e;
+      color-scheme: light dark;
+      --ink: #1f2328;
+      --ink-soft: #3d434b;
+      --muted: #6a717a;
       --paper: #fbfaf7;
       --surface: #ffffff;
-      --line: #ded7ca;
+      --line: #e4e0d8;
       --accent: #0f766e;
-      --accent-dark: #0c4a43;
-      --warm: #a84f2b;
-      --blue: #2f5f9f;
-      --shadow: 0 24px 70px rgba(44, 37, 26, 0.12);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --accent-strong: #0b5a53;
+      --accent-tint: #e6f2f0;
+      --shadow: 0 1px 2px rgba(31, 35, 40, 0.04), 0 8px 24px rgba(31, 35, 40, 0.06);
+      --radius: 10px;
+      --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #e8e6e1;
+        --ink-soft: #c9c6bf;
+        --muted: #9a9890;
+        --paper: #14161a;
+        --surface: #1c1f24;
+        --line: #2e3238;
+        --accent: #4fb8ab;
+        --accent-strong: #7fd3c7;
+        --accent-tint: #19302d;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+      }
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 
     body {
       margin: 0;
       color: var(--ink);
-      background:
-        linear-gradient(135deg, rgba(15, 118, 110, 0.08), transparent 36rem),
-        linear-gradient(315deg, rgba(47, 95, 159, 0.08), transparent 34rem),
-        var(--paper);
+      background: var(--paper);
+      font-family: var(--sans);
       font-size: 16px;
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
     a {
       color: inherit;
-      text-decoration-color: rgba(15, 118, 110, 0.42);
-      text-decoration-thickness: 0.09em;
-      text-underline-offset: 0.18em;
+      text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+      text-decoration-thickness: 0.08em;
+      text-underline-offset: 0.2em;
+      transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    a:hover,
-    a:focus-visible {
-      color: var(--accent-dark);
-      text-decoration-color: currentColor;
-    }
+    a:hover, a:focus-visible { color: var(--accent-strong); text-decoration-color: currentColor; }
 
-    .page {
-      width: min(1120px, calc(100% - 32px));
-      margin: 0 auto;
-    }
+    .page { width: min(1040px, calc(100% - 32px)); margin: 0 auto; }
 
+    /* ---------- Header ---------- */
     header {
       position: sticky;
       top: 0;
       z-index: 10;
-      border-bottom: 1px solid rgba(222, 215, 202, 0.72);
-      background: rgba(251, 250, 247, 0.86);
-      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--paper) 85%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
 
     nav {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      min-height: 68px;
+      min-height: 56px;
       gap: 12px 24px;
     }
 
     .brand {
-      font-size: 0.98rem;
-      font-weight: 800;
-      letter-spacing: 0;
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      font-weight: 700;
       text-decoration: none;
     }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      color: var(--muted);
-      font-size: 0.94rem;
-      font-weight: 650;
-    }
+    .nav-links { display: flex; gap: 22px; color: var(--muted); font-size: 0.92rem; font-weight: 500; }
+    .nav-links a { text-decoration: none; }
 
-    .nav-links a {
-      text-decoration: none;
-    }
+    main { padding: 36px 0 48px; }
 
-    main {
-      padding: 54px 0 66px;
-    }
-
+    /* ---------- Intro ---------- */
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
-      gap: clamp(32px, 6vw, 74px);
+      grid-template-columns: 176px minmax(0, 1fr);
+      gap: 36px;
       align-items: center;
-      min-height: calc(100vh - 140px);
+      padding: 0 0 32px;
       border-top: 0;
     }
 
-    .eyebrow {
-      margin: 0 0 14px;
-      color: var(--accent-dark);
-      font-size: 0.83rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+    .photo {
+      display: block;
+      width: 176px;
+      height: 176px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid var(--surface);
+      box-shadow: var(--shadow), 0 0 0 1px var(--line);
+      background: var(--line);
     }
 
     h1 {
       margin: 0;
-      max-width: 11ch;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(3.6rem, 10vw, 7.6rem);
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4.4vw, 3rem);
       font-weight: 700;
-      letter-spacing: 0;
-      line-height: 0.9;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
     }
+
+    .eyebrow {
+      margin: 8px 0 0;
+      color: var(--accent-strong);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .eyebrow a { text-decoration: none; }
+    .eyebrow a:hover { text-decoration: underline; }
 
     .lead {
-      max-width: 720px;
-      margin: 28px 0 0;
-      color: #3f3a33;
-      font-size: clamp(1.08rem, 2vw, 1.38rem);
-      line-height: 1.55;
+      max-width: 680px;
+      margin: 12px 0 0;
+      color: var(--ink-soft);
+      font-size: 1.06rem;
+      line-height: 1.6;
     }
 
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 32px 0 0;
-    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
 
     .action {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      min-height: 44px;
-      padding: 10px 14px;
+      padding: 7px 13px;
       border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.68);
-      box-shadow: 0 7px 18px rgba(44, 37, 26, 0.06);
-      font-weight: 760;
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 0.9rem;
+      font-weight: 600;
       text-decoration: none;
     }
 
-    .action.primary {
-      border-color: var(--accent);
-      background: var(--accent);
-      color: #ffffff;
+    .action i { font-size: 1.05rem; color: var(--muted); transition: color 0.15s ease; }
+    .action:hover, .action:focus-visible { border-color: var(--accent); }
+    .action:hover i, .action:focus-visible i { color: var(--accent); }
+    .action.primary { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .action.primary i { color: #fff; }
+    .action.primary:hover, .action.primary:focus-visible { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+    .action.primary:hover i { color: #fff; }
+
+    @media (prefers-color-scheme: dark) {
+      .action.primary, .action.primary i { color: #0f1a19; }
+      .action.primary:hover, .action.primary:hover i { color: #0f1a19; }
     }
 
-    .icon {
-      width: 18px;
-      height: 18px;
-      flex: 0 0 auto;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      fill: none;
-    }
+    /* ---------- Sections ---------- */
+    section { padding: 28px 0; border-top: 1px solid var(--line); }
 
-    .photo-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-self: center;
-      width: min(100%, 380px);
-      margin: 0;
-    }
-
-    .photo {
-      display: block;
-      width: auto;
-      max-width: 100%;
-      height: auto;
-      max-height: min(520px, calc(100vh - 180px));
-      object-fit: contain;
-      border: 1px solid rgba(34, 32, 28, 0.08);
-      border-radius: 8px;
-      box-shadow: var(--shadow);
-      background: #eee7dc;
-    }
-
-    .caption {
-      margin: 18px 0 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    section {
-      padding: 42px 0;
-      border-top: 1px solid rgba(222, 215, 202, 0.82);
-    }
-
-    .section-head {
-      display: grid;
-      grid-template-columns: 0.45fr 1fr;
-      gap: 28px;
-      align-items: start;
-      margin-bottom: 28px;
-    }
+    .section-head { margin-bottom: 16px; }
 
     h2 {
       margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1;
-      letter-spacing: 0;
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.15;
     }
 
-    .section-head p {
-      margin: 4px 0 0;
-      max-width: 760px;
-      color: var(--muted);
-      font-size: 1.04rem;
-    }
+    .section-head p { margin: 4px 0 0; max-width: 760px; color: var(--muted); font-size: 0.95rem; }
 
-    .focus-grid {
+    /* ---------- Publications ---------- */
+    .pub-list { display: grid; gap: 12px; }
+
+    .publication {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-
-    .focus {
-      min-height: 148px;
-      padding: 20px;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      padding: 16px 18px;
       border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease;
+    }
+
+    .publication { position: relative; cursor: pointer; }
+    .publication:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+    .publication:hover h3 { color: var(--accent-strong); }
+
+    /* Whole card follows its primary link; other links stay clickable above it */
+    .pub-links a.primary::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+    .pub-links a:not(.primary) { position: relative; z-index: 1; }
+
+    .venue {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 6px 4px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.72);
+      background: var(--accent-tint);
+      color: var(--accent-strong);
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
     }
 
-    .focus strong {
-      display: block;
-      margin-bottom: 8px;
-      color: var(--accent-dark);
-      font-size: 1rem;
-      line-height: 1.25;
+    .venue small { font-size: 0.74rem; font-weight: 500; opacity: 0.85; }
+
+    .venue.preprint { background: color-mix(in srgb, var(--muted) 12%, transparent); color: var(--muted); }
+
+    .publication h3 {
+      margin: 0 0 4px;
+      font-size: 1.04rem;
+      font-weight: 600;
+      line-height: 1.35;
     }
 
-    .focus span {
-      color: var(--muted);
-      font-size: 0.95rem;
+    .meta { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+    .meta .me { color: var(--ink); font-weight: 600; }
+
+    .pub-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+    .pub-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--ink-soft);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
     }
 
-    .timeline {
-      display: grid;
-      gap: 14px;
+    .pub-links a i { color: var(--muted); font-size: 0.92rem; }
+    .pub-links a:hover, .pub-links a:focus-visible { border-color: var(--accent); color: var(--accent-strong); }
+    .pub-links a:hover i { color: var(--accent); }
+
+    .pub-links a.project { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .pub-links a.project i { color: #fff; }
+    .pub-links a.project:hover, .pub-links a.project:focus-visible { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+
+    @media (prefers-color-scheme: dark) {
+      .pub-links a.project, .pub-links a.project i,
+      .pub-links a.project:hover { color: #0f1a19; }
     }
+
+    /* ---------- Experience / Education ---------- */
+    .timeline { display: grid; gap: 12px; }
 
     .entry {
       display: grid;
-      grid-template-columns: 0.34fr minmax(0, 1fr);
+      grid-template-columns: 280px minmax(0, 1fr);
       gap: 24px;
-      padding: 22px;
+      padding: 18px;
       border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.76);
-      box-shadow: 0 12px 32px rgba(44, 37, 26, 0.06);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
     }
 
-    .entry h3 {
-      margin: 0;
-      font-size: 1.16rem;
-      line-height: 1.3;
-    }
+    .entry h3 { margin: 0; font-size: 1.04rem; font-weight: 600; line-height: 1.3; }
 
-    .entry-heading {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
+    .entry-heading { display: flex; align-items: flex-start; gap: 12px; }
 
     .entry-logo {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       flex: 0 0 auto;
       border: 1px solid var(--line);
       border-radius: 8px;
-      color: var(--accent-dark);
-      background: #ffffff;
-      font-size: 0.82rem;
-      font-weight: 800;
+      background: #fff;
       overflow: hidden;
     }
 
-    .entry-logo img {
-      width: 30px;
-      height: 30px;
-      object-fit: contain;
-      display: block;
-    }
+    .entry-logo img { width: 26px; height: 26px; object-fit: contain; display: block; }
 
-    .entry-role {
-      margin: 6px 0 0;
-      color: var(--accent-dark);
-      font-weight: 780;
-      line-height: 1.35;
-    }
+    .entry-role { margin: 3px 0 0; color: var(--accent-strong); font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+    .entry-date { margin: 4px 0 0; color: var(--muted); font-size: 0.85rem; }
 
-    .entry-date {
-      margin: 10px 0 0;
-      color: var(--muted);
-      font-size: 0.94rem;
-      font-weight: 650;
-    }
+    .entry ul { margin: 0; padding-left: 1.1rem; color: var(--ink-soft); font-size: 0.94rem; }
+    .entry li + li { margin-top: 6px; }
+    .entry li::marker { color: var(--accent); }
 
-    .entry ul {
-      margin: 0;
-      padding-left: 1.1rem;
-      color: #3f3a33;
-    }
+    /* ---------- Research focus / contact (currently hidden sections) ---------- */
+    .focus-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .focus { padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .focus strong { display: block; margin-bottom: 6px; color: var(--accent-strong); line-height: 1.25; }
+    .focus span { color: var(--muted); font-size: 0.92rem; }
 
-    .entry li + li {
-      margin-top: 8px;
-    }
-
-    .entry li::marker {
-      color: var(--accent);
-    }
-
-    .pub-list {
-      display: grid;
-      gap: 14px;
-    }
-
-    .publication {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 20px;
-      align-items: start;
-      padding: 22px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--surface);
-      box-shadow: 0 12px 32px rgba(44, 37, 26, 0.07);
-    }
-
-    .publication h3 {
-      margin: 0 0 8px;
-      font-size: 1.2rem;
-      line-height: 1.3;
-    }
-
-    .meta {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    .meta .me {
-      color: var(--ink);
-      font-weight: inherit;
-      text-decoration: underline;
-      text-decoration-color: rgba(15, 118, 110, 0.48);
-      text-decoration-thickness: 0.1em;
-      text-underline-offset: 0.18em;
-    }
-
-    .pub-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 10px;
-      min-width: 190px;
-    }
-
-    .pub-links a {
-      min-height: 36px;
-      padding: 6px 10px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      color: var(--accent-dark);
-      font-size: 0.92rem;
-      font-weight: 760;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .pub-links a.project {
-      border-color: var(--accent);
-      background: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 7px 18px rgba(15, 118, 110, 0.22);
-    }
-
-    .pub-links a.project:hover,
-    .pub-links a.project:focus-visible {
-      background: var(--accent-dark);
-      border-color: var(--accent-dark);
-    }
-
-    .contact {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
+    .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .contact a {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 18px 20px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.72);
-      font-weight: 760;
-      text-decoration: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--surface); font-weight: 600; text-decoration: none;
     }
+    .contact-label { display: inline-flex; align-items: center; gap: 10px; }
+    .contact span { color: var(--muted); font-weight: 500; }
+    .contact .contact-label { color: var(--ink); font-weight: 600; }
 
-    .contact-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
+    footer { padding: 20px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }
 
-    .contact span {
-      color: var(--muted);
-      font-weight: 620;
-    }
-
-    .contact .contact-label {
-      color: var(--ink);
-      font-weight: 760;
-    }
-
-    footer {
-      padding: 28px 0 44px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
+    /* ---------- Responsive ---------- */
     @media (max-width: 860px) {
-      nav {
-        padding: 12px 0;
-        gap: 10px 18px;
-      }
-
-      .nav-links {
-        flex-wrap: wrap;
-        gap: 8px 18px;
-      }
-
-      main {
-        padding-top: 28px;
-      }
-
-      .hero,
-      .section-head,
-      .contact {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        min-height: 0;
-      }
-
-      .photo-wrap {
-        order: -1;
-        align-items: center;
-        justify-self: center;
-        width: min(100%, 340px);
-      }
-
-      .photo {
-        max-height: min(420px, 58vh);
-      }
-
-      .focus-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .publication {
-        grid-template-columns: 1fr;
-      }
-
-      .entry {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-
-      .pub-links {
-        justify-content: flex-start;
-      }
+      .entry { grid-template-columns: 1fr; gap: 12px; }
+      .focus-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 560px) {
-      .page {
-        width: min(100% - 22px, 1120px);
-      }
+    @media (max-width: 640px) {
+      main { padding-top: 24px; }
+      .hero { grid-template-columns: 1fr; gap: 18px; justify-items: start; }
+      .photo { width: 120px; height: 120px; }
+      .publication { grid-template-columns: 1fr; gap: 10px; padding: 14px; }
+      .venue { flex-direction: row; gap: 6px; justify-self: start; min-height: 0; padding: 3px 10px; }
+      .focus-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 14px; }
+    }
 
-      .nav-links {
-        font-size: 0.9rem;
-      }
-
-      h1 {
-        font-size: clamp(3rem, 17vw, 4.8rem);
-      }
-
-      .actions,
-      .pub-links {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .action,
-      .pub-links a {
-        justify-content: center;
-      }
-
-      .focus-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .contact a {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-      }
+    @media (max-width: 400px) {
+      .brand { font-size: 1rem; }
+      .nav-links { font-size: 0.86rem; }
     }
   </style>
 </head>
 <body>
-  <svg aria-hidden="true" style="display: none;">
-    <symbol id="icon-mail" viewBox="0 0 24 24">
-      <path d="M4 6h16v12H4z"></path>
-      <path d="m4 7 8 6 8-6"></path>
-    </symbol>
-    <symbol id="icon-github" viewBox="0 0 24 24">
-      <path d="M9 19c-4 1.5-4-2-5-2.5"></path>
-      <path d="M15 22v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.3 1.3a11.3 11.3 0 0 0-6 0C7 3.8 6 4.1 6 4.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.6 10.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"></path>
-    </symbol>
-    <symbol id="icon-scholar" viewBox="0 0 24 24">
-      <path d="m3 9 9-5 9 5-9 5z"></path>
-      <path d="M7 11v5c3 2 7 2 10 0v-5"></path>
-    </symbol>
-    <symbol id="icon-linkedin" viewBox="0 0 24 24">
-      <path d="M6 9v10"></path>
-      <path d="M6 5v.01"></path>
-      <path d="M11 19v-5.5a3 3 0 0 1 6 0V19"></path>
-      <path d="M11 9v10"></path>
-    </symbol>
-    <symbol id="icon-lab" viewBox="0 0 24 24">
-      <path d="M10 3v5l-5 9a3 3 0 0 0 2.6 4.5h8.8A3 3 0 0 0 19 17l-5-9V3"></path>
-      <path d="M8 3h8"></path>
-      <path d="M7 15h10"></path>
-    </symbol>
-  </svg>
   <header>
     <nav class="page" aria-label="Main navigation">
       <a class="brand" href="/">Evgenii Opryshko</a>
@@ -586,25 +381,20 @@
 
   <main class="page">
     <section class="hero" aria-label="Introduction">
+      <img class="photo" src="images/portrait.jpg" alt="Portrait of Evgenii Opryshko" width="352" height="352">
       <div>
-        <p class="eyebrow">PhD student · University of Toronto</p>
         <h1>Evgenii Opryshko</h1>
+        <p class="eyebrow">PhD student · <a href="https://tisl.cs.toronto.edu/" target="_blank" rel="noopener">Toronto Intelligent Systems Lab</a>, University of Toronto</p>
         <p class="lead">
           I work on Reinforcement Learning and Large Language Models with focus on reward hacking and better alignment (RLHF).
         </p>
         <div class="actions" aria-label="Profile links">
-          <a class="action primary" href="mailto:opryshko.evgeniy@gmail.com"><svg class="icon"><use href="#icon-mail"></use></svg>Email</a>
-          <a class="action" href="https://github.com/ktolnos" target="_blank" rel="noopener"><svg class="icon"><use href="#icon-github"></use></svg>GitHub</a>
-          <a class="action" href="https://scholar.google.com/scholar?q=%22Evgenii+Opryshko%22" target="_blank" rel="noopener"><svg class="icon"><use href="#icon-scholar"></use></svg>Google Scholar</a>
-          <a class="action" href="https://www.linkedin.com/in/evgenii-opryshko-636609183/" target="_blank" rel="noopener"><svg class="icon"><use href="#icon-linkedin"></use></svg>LinkedIn</a>
+          <a class="action primary" href="mailto:opryshko.evgeniy@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email</a>
+          <a class="action" href="https://github.com/ktolnos" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
+          <a class="action" href="https://scholar.google.com/scholar?q=%22Evgenii+Opryshko%22" target="_blank" rel="noopener"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a>
+          <a class="action" href="https://www.linkedin.com/in/evgenii-opryshko-636609183/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
         </div>
       </div>
-      <figure class="photo-wrap">
-        <img class="photo" src="images/image.png" alt="Portrait of Evgenii Opryshko" width="2086" height="2086">
-        <figcaption class="caption">
-          Computer Science graduate student in the Toronto Intelligent Systems Lab.
-        </figcaption>
-      </figure>
     </section>
 <!--
     <section id="research" aria-labelledby="research-title">
@@ -639,54 +429,99 @@
         <h2 id="publications-title">Publications</h2>
         <p>
           My publications span reinforcement learning, robotics, reward hacking, and LLM reasoning.
+          <small>(* equal contribution)</small>
         </p>
       </div>
       <div class="pub-list">
         <article class="publication">
+          <div class="venue">AAAI <small>2027</small></div>
+          <div>
+            <h3>RH-Detect: A Unified Benchmark for Reward Hacking Detection</h3>
+            <p class="meta">Junwei Quan*, <span class="me">Evgenii Opryshko</span>*, Rohan Subramani, Igor Gilitschenski</p>
+            <div class="pub-links" aria-label="Links for RH-Detect: A Unified Benchmark for Reward Hacking Detection">
+              <a class="project primary" href="rh-detect/"><i class="fa-solid fa-globe" aria-hidden="true"></i>Project page</a>
+              <a href="https://arxiv.org/abs/2610.10947" target="_blank" rel="noopener"><i class="ai ai-arxiv" aria-hidden="true"></i>arXiv</a>
+              <a href="https://github.com/ktolnos/rh-detect" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i>Code</a>
+              <a href="https://huggingface.co/datasets/ktolnos/rh-detect" target="_blank" rel="noopener"><i class="fa-solid fa-database" aria-hidden="true"></i>Dataset</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="publication">
+          <div class="venue">ICML <small>2026</small></div>
           <div>
             <h3>Test-Time Graph Search for Goal-Conditioned Reinforcement Learning</h3>
-            <p class="meta"><span class="me">Evgenii Opryshko</span>, Junwei Quan, Claas Voelcker, Yilun Du, Igor Gilitschenski · ICML 2026</p>
-          </div>
-          <div class="pub-links" aria-label="Links for Test-Time Graph Search for Goal-Conditioned Reinforcement Learning">
-            <a href="https://arxiv.org/abs/2510.07257" target="_blank" rel="noopener">arXiv</a>
-            <a href="https://github.com/ktolnos/TTGS" target="_blank" rel="noopener">Code</a>
-            <a href="https://scholar.google.com/scholar?q=%22Test-Time+Graph+Search+for+Goal-Conditioned+Reinforcement+Learning%22" target="_blank" rel="noopener">Scholar</a>
-            <a class="project" href="ttgs/">Project page</a>
+            <p class="meta"><span class="me">Evgenii Opryshko</span>*, Junwei Quan*, Claas Voelcker, Yilun Du, Igor Gilitschenski</p>
+            <div class="pub-links" aria-label="Links for Test-Time Graph Search for Goal-Conditioned Reinforcement Learning">
+              <a class="project primary" href="ttgs/"><i class="fa-solid fa-globe" aria-hidden="true"></i>Project page</a>
+              <a href="https://arxiv.org/abs/2510.07257" target="_blank" rel="noopener"><i class="ai ai-arxiv" aria-hidden="true"></i>arXiv</a>
+              <a href="https://github.com/ktolnos/TTGS" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i>Code</a>
+              <a href="https://scholar.google.com/scholar?q=%22Test-Time+Graph+Search+for+Goal-Conditioned+Reinforcement+Learning%22" target="_blank" rel="noopener"><i class="ai ai-google-scholar" aria-hidden="true"></i>Scholar</a>
+            </div>
           </div>
         </article>
 
         <article class="publication">
+          <div class="venue">RLC <small>2026</small></div>
           <div>
             <h3>Modification-Considering Value Learning for Reward Hacking Mitigation in RL</h3>
-            <p class="meta"><span class="me">Evgenii Opryshko</span>, Umangi Jain, Igor Gilitschenski · RLC 2026</p>
-          </div>
-          <div class="pub-links" aria-label="Links for Modification-Considering Value Learning for Reward Hacking Mitigation in RL">
-            <a href="https://arxiv.org/abs/2606.28955" target="_blank" rel="noopener">arXiv</a>
-            <a href="https://github.com/ktolnos/MCVL" target="_blank" rel="noopener">Code</a>
-            <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=fF8qBKQAAAAJ&amp;citation_for_view=fF8qBKQAAAAJ:u-x6o8ySG0sC" target="_blank" rel="noopener">Scholar</a>
-            <a class="project" href="mcvl/">Project page</a>
+            <p class="meta"><span class="me">Evgenii Opryshko</span>, Umangi Jain, Igor Gilitschenski</p>
+            <div class="pub-links" aria-label="Links for Modification-Considering Value Learning for Reward Hacking Mitigation in RL">
+              <a class="project primary" href="mcvl/"><i class="fa-solid fa-globe" aria-hidden="true"></i>Project page</a>
+              <a href="https://arxiv.org/abs/2606.28955" target="_blank" rel="noopener"><i class="ai ai-arxiv" aria-hidden="true"></i>arXiv</a>
+              <a href="https://github.com/ktolnos/MCVL" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i>Code</a>
+              <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=fF8qBKQAAAAJ&amp;citation_for_view=fF8qBKQAAAAJ:u-x6o8ySG0sC" target="_blank" rel="noopener"><i class="ai ai-google-scholar" aria-hidden="true"></i>Scholar</a>
+            </div>
           </div>
         </article>
 
         <article class="publication">
+          <div class="venue preprint">arXiv <small>2026</small></div>
+          <div>
+            <h3>World-Model Policy Arbiter for Goal-Conditioned Reinforcement Learning</h3>
+            <p class="meta">Junwei Quan, <span class="me">Evgenii Opryshko</span>, Nicholas Rhinehart, Igor Gilitschenski</p>
+            <div class="pub-links" aria-label="Links for World-Model Policy Arbiter for Goal-Conditioned Reinforcement Learning">
+              <a class="project primary" href="https://junwei0102.github.io/wmpa-webpage/" target="_blank" rel="noopener"><i class="fa-solid fa-globe" aria-hidden="true"></i>Project page</a>
+              <a href="https://arxiv.org/abs/2610.10932" target="_blank" rel="noopener"><i class="ai ai-arxiv" aria-hidden="true"></i>arXiv</a>
+              <a href="https://github.com/junwei0102/World-Model-Policy-Arbiter" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i>Code</a>
+              <a href="https://scholar.google.com/scholar?q=%22World-Model+Policy+Arbiter+for+Goal-Conditioned+Reinforcement+Learning%22" target="_blank" rel="noopener"><i class="ai ai-google-scholar" aria-hidden="true"></i>Scholar</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="publication">
+          <div class="venue preprint">arXiv <small>2026</small></div>
+          <div>
+            <h3>ArbiGraph: Arbitrarily Scalable Verifiable Task Graphs for Evaluating Context Management</h3>
+            <p class="meta">Pavel Golikov, <span class="me">Evgenii Opryshko</span>, Gennady Pekhimenko, Mark C. Jeffrey</p>
+            <div class="pub-links" aria-label="Links for ArbiGraph: Arbitrarily Scalable Verifiable Task Graphs for Evaluating Context Management">
+              <a class="primary" href="https://arxiv.org/abs/2607.20764" target="_blank" rel="noopener"><i class="ai ai-arxiv" aria-hidden="true"></i>arXiv</a>
+              <a href="https://scholar.google.com/scholar?q=%22ArbiGraph%3A+Arbitrarily+Scalable+Verifiable+Task+Graphs%22" target="_blank" rel="noopener"><i class="ai ai-google-scholar" aria-hidden="true"></i>Scholar</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="publication">
+          <div class="venue preprint">arXiv <small>2026</small></div>
           <div>
             <h3>Update-Free On-Policy Steering via Verifiers</h3>
-            <p class="meta">Maria Attarian, Ian Vyse, Claas Voelcker, Jasper Gerigk, <span class="me">Evgenii Opryshko</span>, Anas Almasri, Sumeet Singh, Yilun Du, Igor Gilitschenski · arXiv 2026</p>
-          </div>
-          <div class="pub-links" aria-label="Links for Update-Free On-Policy Steering via Verifiers">
-            <a href="https://arxiv.org/abs/2603.10282" target="_blank" rel="noopener">arXiv</a>
-            <a href="https://scholar.google.com/scholar?q=%22Update-Free+On-Policy+Steering+via+Verifiers%22" target="_blank" rel="noopener">Scholar</a>
+            <p class="meta">Maria Attarian, Ian Vyse, Jasper Gerigk, <span class="me">Evgenii Opryshko</span>, Yifan Ruan, Anas Almasri, Sumeet Singh, Yilun Du, Igor Gilitschenski, Claas Voelcker</p>
+            <div class="pub-links" aria-label="Links for Update-Free On-Policy Steering via Verifiers">
+              <a class="primary" href="https://arxiv.org/abs/2603.10282" target="_blank" rel="noopener"><i class="ai ai-arxiv" aria-hidden="true"></i>arXiv</a>
+              <a href="https://scholar.google.com/scholar?q=%22Update-Free+On-Policy+Steering+via+Verifiers%22" target="_blank" rel="noopener"><i class="ai ai-google-scholar" aria-hidden="true"></i>Scholar</a>
+            </div>
           </div>
         </article>
 
         <article class="publication">
+          <div class="venue preprint">arXiv <small>2026</small></div>
           <div>
             <h3>Robust Reasoning Benchmark</h3>
-            <p class="meta">Pavel Golikov, <span class="me">Evgenii Opryshko</span>, Gennady Pekhimenko, Mark C. Jeffrey · arXiv 2026</p>
-          </div>
-          <div class="pub-links" aria-label="Links for Robust Reasoning Benchmark">
-            <a href="https://arxiv.org/abs/2604.08571" target="_blank" rel="noopener">arXiv</a>
-            <a href="https://scholar.google.com/scholar?q=%22Robust+Reasoning+Benchmark%22+%22Evgenii+Opryshko%22" target="_blank" rel="noopener">Scholar</a>
+            <p class="meta">Pavel Golikov, <span class="me">Evgenii Opryshko</span>, Gennady Pekhimenko, Mark C. Jeffrey</p>
+            <div class="pub-links" aria-label="Links for Robust Reasoning Benchmark">
+              <a class="primary" href="https://arxiv.org/abs/2604.08571" target="_blank" rel="noopener"><i class="ai ai-arxiv" aria-hidden="true"></i>arXiv</a>
+              <a href="https://scholar.google.com/scholar?q=%22Robust+Reasoning+Benchmark%22+%22Evgenii+Opryshko%22" target="_blank" rel="noopener"><i class="ai ai-google-scholar" aria-hidden="true"></i>Scholar</a>
+            </div>
           </div>
         </article>
       </div>
@@ -830,10 +665,10 @@
         </p>
       </div>
       <div class="contact">
-        <a href="mailto:opryshko.evgeniy@gmail.com"><span class="contact-label"><svg class="icon"><use href="#icon-mail"></use></svg>Email</span> <span>opryshko.evgeniy@gmail.com</span></a>
-        <a href="https://github.com/ktolnos" target="_blank" rel="noopener"><span class="contact-label"><svg class="icon"><use href="#icon-github"></use></svg>GitHub</span> <span>@ktolnos</span></a>
-        <a href="https://scholar.google.com/scholar?q=%22Evgenii+Opryshko%22" target="_blank" rel="noopener"><span class="contact-label"><svg class="icon"><use href="#icon-scholar"></use></svg>Google Scholar</span> <span>papers</span></a>
-        <a href="https://tisl.cs.toronto.edu/people/Evgenii%20Opryshko" target="_blank" rel="noopener"><span class="contact-label"><svg class="icon"><use href="#icon-lab"></use></svg>TISL</span> <span>lab profile</span></a>
+        <a href="mailto:opryshko.evgeniy@gmail.com"><span class="contact-label"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email</span> <span>opryshko.evgeniy@gmail.com</span></a>
+        <a href="https://github.com/ktolnos" target="_blank" rel="noopener"><span class="contact-label"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</span> <span>@ktolnos</span></a>
+        <a href="https://scholar.google.com/scholar?q=%22Evgenii+Opryshko%22" target="_blank" rel="noopener"><span class="contact-label"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</span> <span>papers</span></a>
+        <a href="https://tisl.cs.toronto.edu/people/Evgenii%20Opryshko" target="_blank" rel="noopener"><span class="contact-label"><i class="fa-solid fa-flask" aria-hidden="true"></i>TISL</span> <span>lab profile</span></a>
       </div>
     </section>
   -->
