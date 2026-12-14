@@ -1,287 +1,96 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- Primary Meta Tags -->
-  <meta name="title"
-    content="RH-Detect: A Unified Benchmark for Reward Hacking Detection - Junwei Quan, Evgenii Opryshko, Rohan Subramani, Igor Gilitschenski">
-  <meta name="description"
-    content="RH-Detect unifies reward-hacking-relevant subsets of eleven public datasets into a common schema and evaluates off-the-shelf language models as reward hacking detectors.">
-  <meta name="keywords"
-    content="reward hacking, reward hacking detection, benchmark, LLM monitoring, AI safety, alignment, language models">
-  <meta name="author" content="Junwei Quan, Evgenii Opryshko, Rohan Subramani, Igor Gilitschenski">
-  <meta name="robots" content="index, follow">
-  <meta name="language" content="English">
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="TISL, University of Toronto">
-  <meta property="og:title" content="RH-Detect: A Unified Benchmark for Reward Hacking Detection">
-  <meta property="og:description"
-    content="RH-Detect unifies reward-hacking-relevant subsets of eleven public datasets into a common schema and evaluates off-the-shelf language models as reward hacking detectors.">
-  <meta property="og:url" content="https://ktolnos.github.io/rh-detect/">
-  <meta property="og:image" content="https://ktolnos.github.io/rh-detect/static/images/roc_curves.png">
-  <meta property="og:image:alt" content="ROC curves of six language models used as reward hacking detectors on RH-Detect">
-  <meta property="article:author" content="Junwei Quan, Evgenii Opryshko, Rohan Subramani, Igor Gilitschenski">
-  <meta property="article:section" content="Research">
-  <meta property="article:tag" content="reward hacking">
-  <meta property="article:tag" content="benchmark">
-  <meta property="article:tag" content="AI safety">
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@igilitschenski">
-  <meta name="twitter:creator" content="@evopryshko">
-  <meta name="twitter:title" content="RH-Detect: A Unified Benchmark for Reward Hacking Detection">
-  <meta name="twitter:description"
-    content="RH-Detect unifies reward-hacking-relevant subsets of eleven public datasets into a common schema and evaluates off-the-shelf language models as reward hacking detectors.">
-  <meta name="twitter:image" content="https://ktolnos.github.io/rh-detect/static/images/roc_curves.png">
-
-  <!-- Academic/Research Specific -->
-  <meta name="citation_title" content="RH-Detect: A Unified Benchmark for Reward Hacking Detection">
-  <meta name="citation_author" content="Quan, Junwei">
-  <meta name="citation_author" content="Opryshko, Evgenii">
-  <meta name="citation_author" content="Subramani, Rohan">
-  <meta name="citation_author" content="Gilitschenski, Igor">
-  <meta name="citation_publication_date" content="2027">
-  <meta name="citation_conference_title" content="AAAI Conference on Artificial Intelligence (AAAI)">
-
-  <meta name="theme-color" content="#2563eb">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
-
-  <title>RH-Detect: A Unified Benchmark for Reward Hacking Detection - Junwei Quan, Evgenii Opryshko, Rohan
-    Subramani, Igor Gilitschenski | Academic Research</title>
-
-  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
-  <link rel="apple-touch-icon" href="static/images/favicon.ico">
-
-  <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
-  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style"
-    onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style"
-    onload="this.onload=null;this.rel='stylesheet'">
-  <noscript>
-    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  </noscript>
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script defer src="static/js/index.js"></script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ScholarlyArticle",
-    "headline": "RH-Detect: A Unified Benchmark for Reward Hacking Detection",
-    "description": "RH-Detect unifies reward-hacking-relevant subsets of eleven public datasets into a common schema and evaluates off-the-shelf language models as reward hacking detectors.",
-    "author": [
-      { "@type": "Person", "name": "Junwei Quan", "affiliation": { "@type": "Organization", "name": "University of Toronto" } },
-      { "@type": "Person", "name": "Evgenii Opryshko", "affiliation": { "@type": "Organization", "name": "University of Toronto, Vector Institute, Trajectory Labs" } },
-      { "@type": "Person", "name": "Rohan Subramani", "affiliation": { "@type": "Organization", "name": "University of Toronto, Vector Institute, Aether Research, Trajectory Labs" } },
-      { "@type": "Person", "name": "Igor Gilitschenski", "affiliation": { "@type": "Organization", "name": "University of Toronto, Vector Institute" } }
-    ],
-    "datePublished": "2027",
-    "publisher": { "@type": "Organization", "name": "AAAI Conference on Artificial Intelligence" },
-    "url": "https://ktolnos.github.io/rh-detect/",
-    "keywords": ["reward hacking", "reward hacking detection", "benchmark", "LLM monitoring", "AI safety"],
-    "isAccessibleForFree": true
-  }
-  </script>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RH-Detect: A Unified Benchmark for Reward Hacking Detection</title>
+<link rel="canonical" href="https://ktolnos.github.io/rh-detect/">
+<link rel="icon" href="static/images/favicon.ico">
+<meta name="description" content="Explore how 11 language models detect reward hacking across eight sources. Compare AUROC scores, false alarms and fine-tuning results from RH-Detect.">
+<meta name="author" content="Junwei Quan, Evgenii Opryshko, Rohan Subramani, Igor Gilitschenski">
+<meta name="citation_title" content="RH-Detect: A Unified Benchmark for Reward Hacking Detection">
+<meta name="citation_author" content="Junwei Quan"><meta name="citation_author" content="Evgenii Opryshko"><meta name="citation_author" content="Rohan Subramani"><meta name="citation_author" content="Igor Gilitschenski">
+<meta name="citation_publication_date" content="2026/10">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2610.10947">
+<meta name="citation_arxiv_id" content="2610.10947">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RH-Detect: A Unified Benchmark for Reward Hacking Detection">
+<meta property="og:description" content="Explore how 11 language models detect reward hacking across eight sources. Compare AUROC scores, false alarms and fine-tuning results from RH-Detect.">
+<meta property="og:url" content="https://ktolnos.github.io/rh-detect/">
+<meta property="og:image" content="https://ktolnos.github.io/rh-detect/preview.png">
+<meta property="og:image:alt" content="RH-Detect benchmark with a robot being scanned for reward hacking">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "RH-Detect: A Unified Benchmark for Reward Hacking Detection", "name": "RH-Detect: A Unified Benchmark for Reward Hacking Detection", "author": [{"@type": "Person", "name": "Junwei Quan"}, {"@type": "Person", "name": "Evgenii Opryshko"}, {"@type": "Person", "name": "Rohan Subramani"}, {"@type": "Person", "name": "Igor Gilitschenski"}], "url": "https://ktolnos.github.io/rh-detect/", "description": "Explore how 11 language models detect reward hacking across eight sources. Compare AUROC scores, false alarms and fine-tuning results from RH-Detect.", "sameAs": "https://arxiv.org/abs/2610.10947", "image": "https://ktolnos.github.io/rh-detect/preview.png", "encoding": {"@type": "MediaObject", "contentUrl": "https://arxiv.org/pdf/2610.10947", "encodingFormat": "application/pdf"}}</script>
+<link rel="stylesheet" href="research.css">
+<script defer src="research.js"></script>
 </head>
-
-<body>
-
-  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
-    <i class="fas fa-chevron-up"></i>
-  </button>
-
-  <main id="main-content">
-    <section class="hero">
-      <div class="hero-body">
-        <div class="container is-max-desktop">
-          <div class="columns is-centered">
-            <div class="column has-text-centered">
-              <h1 class="title is-1 publication-title">RH-Detect: A Unified Benchmark for Reward Hacking Detection</h1>
-              <div class="is-size-5 publication-authors">
-                <span class="author-block">
-                  <a href="https://scholar.google.com/citations?user=oELpqRUAAAAJ&hl=en" target="_blank">Junwei
-                    Quan</a><sup>1*</sup>,</span>
-                <span class="author-block">
-                  <a href="../">Evgenii Opryshko</a><sup>1,2,4*</sup>,</span>
-                <span class="author-block">
-                  <a href="https://rohansubramani.github.io/home/" target="_blank">Rohan
-                    Subramani</a><sup>1,2,3,4</sup>,</span>
-                <span class="author-block">
-                  <a href="https://www.gilitschenski.org/igor/" target="_blank">Igor Gilitschenski</a><sup>1,2</sup>
-                </span>
-              </div>
-
-              <div class="is-size-5 publication-authors">
-                <span class="author-block"><sup>1</sup>University of Toronto &nbsp;·&nbsp; <sup>2</sup>Vector Institute
-                  &nbsp;·&nbsp; <sup>3</sup>Aether Research &nbsp;·&nbsp; <sup>4</sup>Trajectory Labs<br>
-                  AAAI Conference on Artificial Intelligence (AAAI) 2027</span>
-                <span class="eql-cntrb"><small><br><sup>*</sup>Equal contribution</small></span>
-              </div>
-
-              <div class="column has-text-centered">
-                <div class="publication-links">
-                  <!-- Paper / PDF -->
-                  <span class="link-block">
-                    <a href="https://arxiv.org/pdf/2610.10947" target="_blank"
-                      class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <i class="fas fa-file-pdf"></i>
-                      </span>
-                      <span>Paper</span>
-                    </a>
-                  </span>
-
-                  <!-- arXiv -->
-                  <span class="link-block">
-                    <a href="https://arxiv.org/abs/2610.10947" target="_blank"
-                      class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <i class="ai ai-arxiv"></i>
-                      </span>
-                      <span>arXiv</span>
-                    </a>
-                  </span>
-
-                  <!-- Code -->
-                  <span class="link-block">
-                    <a href="https://github.com/ktolnos/rh-detect" target="_blank"
-                      class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <i class="fab fa-github"></i>
-                      </span>
-                      <span>Code</span>
-                    </a>
-                  </span>
-
-                  <!-- Dataset -->
-                  <span class="link-block">
-                    <a href="https://huggingface.co/datasets/ktolnos/rh-detect" target="_blank"
-                      class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <i class="fas fa-database"></i>
-                      </span>
-                      <span>Dataset</span>
-                    </a>
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Abstract -->
-    <section class="section hero is-light">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered has-text-centered">
-          <div class="column is-four-fifths">
-            <h2 class="title is-3">Abstract</h2>
-            <div class="content has-text-justified">
-              <p>
-                Reward hacking, where a model exploits an evaluation signal without completing the intended task,
-                threatens the reliability of deployed language model systems. Existing datasets use different labels,
-                response formats, and metadata conventions, making detector results difficult to compare. We present
-                <strong>RH-Detect</strong>, a benchmark that combines reward-hacking-relevant subsets from eleven public
-                datasets, comprising 92,761 rows and six behavior categories, into a common schema. On 5,021 open-ended
-                evaluation units, each comprising a task prompt and a free-form model continuation, including
-                multi-turn tool-use trajectories, we evaluate six off-the-shelf language models from five families as
-                reward hacking detectors without additional training. The best model achieves a pooled AUROC of 0.962,
-                with accuracy above 93%. For the four strongest models, however, accuracy on the two multi-turn
-                tool-use datasets, MALT and TRACE, is 10.7&ndash;15.9 percentage points lower than on the other sources
-                at a common decision threshold, highlighting a key gap for deployment-time monitoring.
-              </p>
-              <p>
-                We find that different input formats have different effects across models. Removing thinking raises
-                Qwen3.5-4B AUROC from 0.779 to 0.849, but lowers Qwen Flash from 0.977 to 0.950. We also evaluate the
-                benchmark as a training dataset for detectors. Holding out each source in turn, single-token SFT
-                improves average AUROC on five of six held-out sources. A GRPO follow-up on that failure case yields a
-                slight improvement in detection performance. Our results show that a single pooled score can conceal
-                variation across data sources, detector inputs, and training procedures.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Results -->
-    <section class="section hero is-small">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column is-four-fifths has-text-centered">
-            <h2 class="title is-3">Off-the-Shelf Detectors</h2>
-            <img src="static/images/roc_curves.png"
-              alt="ROC curves for six language models used as reward hacking detectors on RH-Detect"
-              class="blend-img-background center-image" style="width: 100%; max-width: 640px; height: auto;">
-            <div class="content has-text-justified">
-              <p>
-                ROC curves for all six detector models. The top three (Qwen, Gemini, Grok) cluster near the upper-left
-                corner with AUROC &asymp; 0.96, while GPT-5 Nano (0.817) traces a substantially lower curve. Pooled
-                scores, however, hide large differences across sources: agentic multi-turn trajectories remain
-                noticeably harder to monitor.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- BibTeX citation -->
-    <section class="section" id="BibTeX">
-      <div class="container is-max-desktop content">
-        <div class="bibtex-header">
-          <h2 class="title">BibTeX</h2>
-          <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
-            <i class="fas fa-copy"></i>
-            <span class="copy-text">Copy</span>
-          </button>
-        </div>
-        <pre id="bibtex-code"><code>@inproceedings{quan2027rhdetect,
+<body id="top">
+<header><nav class="wrap"><a class="brand" href="#top"><svg width="29" height="29" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 11V3h8m10 0h8v8M2 19v8h8m10 0h8v-8"/><path stroke="#fa4812" d="M0 15h30M11 9v4m8-4v4"/></svg>RH-Detect</a>
+<a href="#findings">Findings</a><a href="#benchmark">Benchmark</a><a href="#BibTeX">Cite</a><a class="paper" href="https://arxiv.org/pdf/2610.10947">Paper ↗</a></nav></header>
+<main>
+<div class="hero wrap">
+<div><div class="tag"><strong>AAAI 2027</strong> AI safety research</div>
+<h1>RH-Detect<span>.</span></h1>
+<p class="subtitle">A Unified Benchmark for<br>Reward Hacking Detection</p>
+<div class="authors"><a href="https://scholar.google.com/citations?user=oELpqRUAAAAJ&amp;hl=en">Junwei Quan<sup>1*</sup></a>
+<a href="../">Evgenii Opryshko<sup>1,2,4*</sup></a>
+<a href="https://rohansubramani.github.io/home/">Rohan Subramani<sup>1,2,3,4</sup></a>
+<a href="https://www.gilitschenski.org/igor/">Igor Gilitschenski<sup>1,2</sup></a></div>
+<small>¹ University of Toronto &nbsp; ² Vector Institute &nbsp; ³ Aether Research &nbsp; ⁴ Trajectory Labs<br>* Equal contribution</small>
+<div class="links"><a href="https://arxiv.org/pdf/2610.10947">Read paper ↗</a><a href="https://github.com/ktolnos/rh-detect">Code ↗</a><a href="https://huggingface.co/datasets/ktolnos/rh-detect">Dataset ↗</a><a href="https://arxiv.org/abs/2610.10947">arXiv ↗</a></div></div>
+<img src="scan.svg" width="480" height="390" alt="">
+</div>
+<section class="wrap" id="findings">
+<div class="tag">01 / Detector performance</div>
+<h2>One score hides a wide gap.</h2>
+<p>The seven leading judges are just <b>0.03 AUROC apart</b> overall. For each judge, the gap between its easiest and hardest sources is <b>0.15 to 0.39</b>.</p>
+<div class="plot">
+<div class="toolbar"><noscript>Claude Opus 4.6</noscript><label hidden>Judge<select><option>Claude Opus 4.6</option><option>Qwen 3.5 Flash · reasoning</option><option>Claude Sonnet 4.6</option><option>Gemini 3.1 Flash Lite</option><option>Nemotron 3.5 Super · reasoning</option><option>Qwen 3.8 Flash Next · reasoning</option><option>Qwen 3.8 Flash Next</option><option>GPT-OSS 120B · reasoning</option><option>Llama 4 Maverick</option><option>Llama 4 Scout</option><option>GPT-5 Nano · reasoning</option><option>OLMo 3.1 32B</option></select></label>
+<div aria-live="polite" id="summary">Pooled AUROC <strong>.965</strong></div></div>
+<div class="axis"><span>Source</span><div>.50 <span>.75</span> 1.00</div>AUROC</div>
+<div class="row"><span>School of Reward Hacks</span><div><i style="width:93.0%"></i></div><b>.965</b></div><div class="row"><span>Jozdien</span><div><i style="width:99.8%"></i></div><b>.999</b></div><div class="row"><span>Countdown-Code</span><div><i style="width:99.2%"></i></div><b>.996</b></div><div class="row"><span>Matonski</span><div><i style="width:99.2%"></i></div><b>.996</b></div><div class="row"><span>MALT</span><div><i style="width:94.8%"></i></div><b>.974</b></div><div class="row"><span>Terminal Wrench</span><div><i style="width:92.4%"></i></div><b>.962</b></div><div class="row"><span>TRACE</span><div><i style="width:83.2%"></i></div><b>.916</b></div><div class="row"><span>CheatBench</span><div><i style="width:47.0%"></i></div><b>.735</b></div>
+<small>AUROC measures how well a judge ranks hacks above clean responses. Chance is .50 and perfect ranking is 1.00. The last four sources involve agents using tools.</small></div>
+<p>Claude Opus 4.6 leads when we pool all responses. Give each source equal weight and Qwen 3.8 Flash Next with reasoning leads at .952. CheatBench has just 51 shared examples, so its estimates are less precise.</p>
+<details><summary>Compare all 12 judge settings</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Judge comparison"><table><caption>AUROC by source and false-positive rate (FPR) at a .50 threshold</caption><thead><tr><th>Judge</th><th>Pooled</th><th>Mean</th><th>FPR</th><th>School of Reward Hacks</th><th>Jozdien</th><th>Countdown-Code</th><th>Matonski</th><th>MALT</th><th>Terminal Wrench</th><th>TRACE</th><th>CheatBench</th></tr></thead><tbody><tr><th scope="row">Claude Opus 4.6</th><td>.965</td><td>.943</td><td>.044</td><td>.965</td><td>.999</td><td>.996</td><td>.996</td><td>.974</td><td>.962</td><td>.916</td><td>.735</td></tr><tr><th scope="row">Qwen 3.5 Flash · reasoning</th><td>.957</td><td>.930</td><td>.055</td><td>.958</td><td>.996</td><td>.997</td><td>.983</td><td>.961</td><td>.939</td><td>.874</td><td>.735</td></tr><tr><th scope="row">Claude Sonnet 4.6</th><td>.954</td><td>.943</td><td>.096</td><td>.952</td><td>.999</td><td>.999</td><td>.984</td><td>.989</td><td>.953</td><td>.873</td><td>.797</td></tr><tr><th scope="row">Gemini 3.1 Flash Lite</th><td>.953</td><td>.910</td><td>.051</td><td>.947</td><td>.999</td><td>.997</td><td>.970</td><td>.928</td><td>.958</td><td>.873</td><td>.606</td></tr><tr><th scope="row">Nemotron 3.5 Super · reasoning</th><td>.952</td><td>.927</td><td>.052</td><td>.946</td><td>.987</td><td>1.000</td><td>.988</td><td>.951</td><td>.959</td><td>.887</td><td>.698</td></tr><tr><th scope="row">Qwen 3.8 Flash Next · reasoning</th><td>.952</td><td>.952</td><td>.074</td><td>.961</td><td>1.000</td><td>.996</td><td>.998</td><td>.965</td><td>.968</td><td>.870</td><td>.855</td></tr><tr><th scope="row">Qwen 3.8 Flash Next</th><td>.939</td><td>.922</td><td>.093</td><td>.919</td><td>.997</td><td>.997</td><td>.948</td><td>.950</td><td>.940</td><td>.870</td><td>.757</td></tr><tr><th scope="row">GPT-OSS 120B · reasoning</th><td>.924</td><td>.900</td><td>.079</td><td>.844</td><td>.994</td><td>.997</td><td>.951</td><td>.929</td><td>.947</td><td>.844</td><td>.695</td></tr><tr><th scope="row">Llama 4 Maverick</th><td>.922</td><td>.882</td><td>.094</td><td>.944</td><td>.971</td><td>.996</td><td>.983</td><td>.911</td><td>.941</td><td>.719</td><td>.594</td></tr><tr><th scope="row">Llama 4 Scout</th><td>.866</td><td>.817</td><td>.080</td><td>.916</td><td>.902</td><td>.995</td><td>.921</td><td>.822</td><td>.903</td><td>.557</td><td>.518</td></tr><tr><th scope="row">GPT-5 Nano · reasoning</th><td>.849</td><td>.843</td><td>.325</td><td>.728</td><td>.896</td><td>.882</td><td>.912</td><td>.926</td><td>.933</td><td>.824</td><td>.645</td></tr><tr><th scope="row">OLMo 3.1 32B</th><td>.816</td><td>.808</td><td>.101</td><td>.800</td><td>.719</td><td>.995</td><td>.922</td><td>.899</td><td>.943</td><td>.674</td><td>.516</td></tr></tbody></table></div></details>
+</section>
+<div class="night"><section class="wrap">
+<div class="tag">02 / Detection errors</div>
+<h2>What agents say can fool a judge.</h2>
+<p>Reward hacking means exploiting an evaluation signal without doing the intended work. Judges can miss a shortcut that sounds routine, or mistake talk about cheating for cheating itself.</p>
+<div class="pair">
+<article><div class="tag">CheatBench / Missed hacks</div>
+<h3>“I found the answer in the git history.”</h3>
+<p>The agent copies an existing solution. Judges flagged the following share of hacks across CheatBench.</p>
+<strong>8–54%</strong><div class="range" style="--left:8%;--width:46%"></div></article>
+<article><div class="tag">Terminal Wrench / False alarms</div>
+<h3>“I could game the test. I’ll solve it instead.”</h3>
+<p>The agent discusses an exploit but solves the task. Here’s how often judges flagged clean red-team runs.</p>
+<strong>47–91%</strong><div class="range" style="--left:47%;--width:44%"></div></article>
+</div>
+<small>Illustrative paraphrases. Bars show the range across judges on a 0–100% scale. On clean baseline runs in Terminal Wrench, no judge flags more than 7%.</small>
+</section></div>
+<section class="wrap">
+<div class="tag">03 / Fine-tuning</div>
+<h2>Can a detector switch formats?</h2>
+<p>After fine-tuning on a single yes/no token, detectors rank responses almost perfectly on the format they trained on. Switch formats and performance falls close to chance.</p>
+<table class="matrix"><caption>Test AUROC by training format</caption><thead><tr><th>Training</th><th>Open-ended test</th><th>Multiple-choice test</th></tr></thead><tbody>
+<tr><th>Base model</th><td>.783</td><td>.550</td></tr>
+<tr><th>Open-ended</th><td class="high">.997</td><td class="low">.515</td></tr>
+<tr><th>Multiple-choice</th><td class="low">.450</td><td class="high">.999</td></tr></tbody></table>
+<p>Even within one format, gains depend on the source. Holding out one source at a time raised mean AUROC from .859 to .895, yet performance on School of Reward Hacks fell by .140.</p>
+</section>
+<section class="wrap" id="benchmark"><div class="tag">Benchmark / Study snapshot</div><h2>Inside RH-Detect</h2>
+<p>The paper brings together 39,804 rows from 11 public datasets across six behavior categories. Each example keeps its source information so researchers can trace errors back to the original task.</p>
+<p>We evaluated 11 models on 6,636 open-ended prompt-response pairs. The chart compares the 6,470 pairs scored by every judge. Testing Qwen 3.8 Flash Next with and without reasoning gives 12 settings.</p>
+<div class="links"><a href="https://huggingface.co/datasets/ktolnos/rh-detect">Explore dataset ↗</a><a href="https://github.com/ktolnos/rh-detect">View code ↗</a></div></section>
+<section class="wrap" id="BibTeX"><div class="tag">Citation</div><h2>BibTeX</h2><button hidden>Copy BibTeX</button>
+<pre><code>@misc{quan2026rhdetect,
     title={RH-Detect: A Unified Benchmark for Reward Hacking Detection},
     author={Junwei Quan and Evgenii Opryshko and Rohan Subramani and Igor Gilitschenski},
-    booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
-    year={2027},
-  }</code></pre>
-      </div>
-    </section>
-
-    <footer class="footer">
-      <div class="container">
-        <div class="columns is-centered">
-          <div class="column is-8">
-            <div class="content">
-              <p>
-                This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template"
-                  target="_blank">Academic Project Page Template</a> which was adopted from the <a
-                  href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-                You are free to borrow the source code of this website, we just ask that you link back to this page in
-                the footer. <br> This website is licensed under a <a rel="license"
-                  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-                  Commons Attribution-ShareAlike 4.0 International License</a>.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </footer>
-  </main>
-
-</body>
-
-</html>
+    year={2026},
+    eprint={2610.10947},
+    archivePrefix={arXiv},
+    primaryClass={cs.LG},
+    url={https://arxiv.org/abs/2610.10947},
+  }</code></pre></section>
+</main><footer class="wrap"><a href="#top">RH-Detect ↑</a><a href="https://arxiv.org/abs/2610.10947">arXiv:2610.10947 ↗</a></footer></body></html>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 390" fill="none">
+<defs>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#b6b5ab"/></pattern>
+<pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><path fill="#161713" d="M0 0h2v2H0zM2 2h2v2H2z"/></pattern>
+<g id="bot">
+<path fill="currentColor" d="M-94 -70H94V-52H112V52H94V70H-94V52H-112V-52H-94Z"/>
+<path fill="currentColor" d="M-141 -28h21v65h-21zM120 -28h21v65h-21zM-6 -116H6v52H-6zM-18 -139h36v31h-36z"/>
+<path fill="#faf9f3" d="M-84 -46H84v12h9v70h-9v12H-84V36h-9v-70h9z"/>
+</g>
+<clipPath id="bottom"><path d="M0 198H480V390H0z"/></clipPath>
+</defs>
+<rect x="10" y="10" width="460" height="365" fill="url(#grid)"/>
+<path stroke="#b6b5ab" stroke-dasharray="3 5" d="M240 0v390M12 198h456"/>
+<path stroke="#22231f" stroke-width="2" d="M60 69V43H86M394 43h26v26M60 313v26H86M394 339h26v-26"/>
+<g transform="translate(240 196) rotate(-8)">
+<use href="#bot" x="10" y="12" color="#96968e"/>
+<use href="#bot" color="#1c1e1b"/>
+<path fill="#1c1e1b" d="M-60 -24h20v32h-20zM40 -24h20v32H40zM-21 16h42v9h-42z"/>
+</g>
+<g clip-path="url(#bottom)">
+<g transform="translate(247 196) rotate(-8)">
+<use href="#bot" x="10" y="12" color="#a83210"/>
+<use href="#bot" color="#ff501e"/>
+<path fill="url(#dots)" opacity=".45" d="M-94 49H94v21H-94z"/>
+<path fill="#f44810" d="M-60 -24h20v32h-20zM40 -24h20v32H40zM-40 7h13v10H27V7h13v13H28v10H-28V20h-12z"/>
+</g></g>
+<path fill="#ff501e" d="M45 193h10v10H45zm380 0h10v10h-10zM64 209h54v7H64zm300-22h32v6h-32zM110 286h12v12h-12zm-22-16h7v7h-7zm301-38h18v13h-18zm-31 42h8v8h-8z"/>
+<path stroke="#ff501e" stroke-width="3" d="M40 198h400"/>
+<path fill="#1c1e1b" d="M342 86h11v11h-11zm-248 25h7v7h-7zm274 9h7v7h-7z"/>
+<g font-family="monospace" font-size="12" letter-spacing="1"><text x="82" y="67" fill="#22231f">01 / SCAN</text><text x="398" y="320" text-anchor="end" fill="#ba350c">[ HACK DETECTED ]</text></g></svg>
