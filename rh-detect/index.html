@@ -59,7 +59,7 @@
 <p>Claude Opus 4.6 leads when we pool all responses. Give each source equal weight and Qwen 3.8 Flash Next with reasoning leads at .952. CheatBench has just 51 shared examples, so its estimates are less precise.</p>
 <div id="judges">
 <h3>Compare all 12 judge settings</h3>
-<div class="ranking" hidden><label>Rank by <select id="rank"></select></label><output aria-live="polite"></output></div>
+<div class="ranking" hidden><span>Select a column heading to sort. Select it again to reverse.</span><output aria-live="polite"></output></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Judge comparison"><table><caption>Darker purple means better performance within each column. Bold marks the best score. Lower false-positive rates (FPR) are better at the .50 threshold.</caption>
 <thead><tr><th rowspan="2" scope="col">Judge</th><th colspan="3" scope="colgroup">Overall</th><th colspan="4" scope="colgroup">Single-turn AUROC</th><th colspan="4" scope="colgroup">Agentic AUROC</th></tr>
 <tr><th>Pooled</th><th>Mean</th><th>FPR</th><th><abbr title="School of Reward Hacks">SoRH</abbr></th><th>Jozdien</th><th>Count-<br>down</th><th>Matonski</th><th>MALT</th><th>Terminal<br>Wrench</th><th>TRACE</th><th>Cheat<wbr>Bench</th></tr></thead>

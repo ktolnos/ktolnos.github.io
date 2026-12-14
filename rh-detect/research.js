@@ -30,38 +30,34 @@ copy.addEventListener('click', async () => {
 });
 
 // Rank from the same cells that supply the overview chart.
-const rank = document.querySelector('#rank');
+const headers = document.querySelectorAll('.scroll thead tr:last-child th');
 const body = document.querySelector('.scroll tbody');
 const rows = Array.from(body.rows);
 const metrics = ['Pooled AUROC', 'Mean AUROC', 'False-positive rate',
   ...Array.from(document.querySelectorAll('.row span'), el => el.textContent)];
-metrics.forEach(label => rank.add(new Option(label)));
-function sortResults() {
-  const column = rank.selectedIndex + 1;
+function sortResults(column) {
+  const header = headers[column - 1];
+  const current = header.getAttribute('aria-sort');
+  const ascending = current ? current === 'descending' : column === 3;
+  const direction = ascending ? 1 : -1;
   const value = row => Number(row.cells[column].textContent);
-  const direction = column === 3 ? 1 : -1;
   const sorted = [...rows].sort((a, b) => direction * (value(a) - value(b)));
   body.append(...sorted);
-  const leaders = sorted.filter(row => value(row) === value(sorted[0]));
-  const winner = leaders.length === 1 ? leaders[0].cells[0].textContent : leaders.length + ' settings tied';
+  headers.forEach(th => th.removeAttribute('aria-sort'));
+  header.setAttribute('aria-sort', ascending ? 'ascending' : 'descending');
   document.querySelector('.ranking output').textContent =
-    winner + ' · ' + sorted[0].cells[column].textContent;
-  document.querySelectorAll('.scroll thead tr:last-child th').forEach((th, i) => {
-    if (i === column - 1) th.setAttribute('aria-sort', direction === 1 ? 'ascending' : 'descending');
-    else th.removeAttribute('aria-sort');
-  });
+    metrics[column - 1] + (ascending ? ' · Low to high' : ' · High to low');
 }
-rank.addEventListener('change', () => {
-  sortResults();
-  // Bring the ranked column into view beside the pinned judge names on phones.
-  const viewport = document.querySelector('.scroll');
-  const cell = body.rows[0].cells[rank.selectedIndex + 1];
-  const pinned = body.rows[0].cells[0].offsetWidth;
-  viewport.scrollLeft += cell.getBoundingClientRect().left - viewport.getBoundingClientRect().left
-    - pinned - (viewport.clientWidth - pinned - cell.offsetWidth) / 2;
+headers.forEach((th, i) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.setAttribute('aria-label', 'Sort by ' + metrics[i]);
+  button.append(...th.childNodes);
+  button.addEventListener('click', () => sortResults(i + 1));
+  th.append(button);
 });
 document.querySelector('.ranking').hidden = false;
-sortResults();
+sortResults(1);
 
 const reader = document.querySelector('#reader');
 const results = JSON.parse(document.querySelector('#ablation').textContent);

@@ -9,9 +9,9 @@ header{border-bottom:1px solid var(--line)}
 nav,footer,.brand,.links,.authors,.tag,.toolbar,#summary{display:flex;align-items:center}
 nav{height:74px;gap:32px;font-size:15px;font-weight:600}
 .brand{margin-right:auto;gap:9px;font-size:22px;letter-spacing:-1px}
-.paper,.links a,button,select{padding:11px 18px;border:1px solid var(--ink);border-radius:7px;font:bold 15px/1.35 Arial,sans-serif;background:transparent;color:inherit;cursor:pointer}
-.paper,.links a:first-child,button{background:var(--ink);color:white}
-.links a:hover,button:hover,.paper:hover{background:var(--hot);color:#141414;text-decoration:none}
+.paper,.links a,#BibTeX button,select{padding:11px 18px;border:1px solid var(--ink);border-radius:7px;font:bold 15px/1.35 Arial,sans-serif;background:transparent;color:inherit;cursor:pointer}
+.paper,.links a:first-child,#BibTeX button{background:var(--ink);color:white}
+.links a:hover,#BibTeX button:hover,.paper:hover{background:var(--hot);color:#141414;text-decoration:none}
 .hero{display:grid;grid-template-columns:56% 44%;align-items:center;padding:clamp(45px,6vw,82px) 0}
 img{width:100%;height:auto;display:block}
 .tag,.axis,small,#summary,caption{font:600 13px/1.55 'Courier New',monospace}
@@ -86,7 +86,7 @@ article p{font-size:17px;margin-bottom:20px}
 .matrix td{font:bold clamp(18px,3vw,36px) monospace;border:0;background:#efefe9}
 .matrix .high{background:var(--ink);color:white}
 .matrix .low{background:#ffb69c}
-button{position:absolute;right:0;top:95px}
+#BibTeX button{position:absolute;right:0;top:95px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;margin-bottom:0}
 footer{padding:32px 0;border-top:1px solid var(--line)}
 @media(max-width:850px){
@@ -120,7 +120,7 @@ select{margin:5px 0 0;width:100%;font-size:16px;padding:10px}
 .matrix{font-size:13px;padding:0;border-spacing:3px;overflow-wrap:anywhere}
 .matrix th,.matrix td{padding:10px 3px}
 article+article{border-top:0}
-button{top:65px;font-size:13px;padding:9px}
+#BibTeX button{top:65px;font-size:13px;padding:9px}
 pre,small{font-size:13px}
 }
 @media(max-width:380px){nav a[href="#BibTeX"]{display:none}.authors{display:flex}.links a{padding:11px 6px}}
@@ -168,7 +168,7 @@ h1{font-size:16vw}
 .drow b{text-align:right;color:#a6320b}
 .gain b{color:#6d247a}
 @media(max-width:700px){
-  .ranking label,.toolbar label{min-width:0;width:100%}
+  .toolbar label{min-width:0;width:100%}
   .ranking output{font-size:13px}
   .dhead,.drow{grid-template-columns:32% 15% 17% 1fr 45px;font-size:12px}
   .dhead{font-size:11px}
@@ -183,3 +183,13 @@ h1{font-size:16vw}
   .arrived :is(.row i,.bar,.drow i){animation:extend .48s cubic-bezier(.2,.65,.3,1)}
   .row i,.drow i{transition:width .22s ease-out}
 }
+
+.ranking span{font-size:14px}
+.scroll thead tr:last-child th{padding:0}
+.scroll button{display:block;width:100%;height:58px;font:inherit;background:none;color:inherit;border:0;padding:2px 0 16px;position:relative;cursor:pointer;scroll-margin-left:138px}
+.scroll button:after{content:'\2195';position:absolute;bottom:2px;left:0;width:100%;font-size:14px}
+.scroll [aria-sort=ascending] button:after{content:'\2191'}
+.scroll [aria-sort=descending] button:after{content:'\2193'}
+.scroll button:hover{background:#54215d;color:white}
+.scroll button:focus-visible{outline-offset:-3px}
+.scroll thead [rowspan]{z-index:1}
