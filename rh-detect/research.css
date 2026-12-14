@@ -114,3 +114,16 @@ h1{font-size:16vw}
 }
 @media(min-width:701px) and (max-width:850px){.authors{font-size:14px;column-gap:10px}}
 @media(max-width:350px){.authors{display:flex;font-size:13px}}
+
+.paper,.links a,footer a:last-child{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.icon{flex:none}
+.links a{min-height:46px}
+.icon.hf{width:22px;height:21px}
+.icon.arxiv{width:17px}
+@media(min-width:701px) and (max-width:1120px){
+  .hero .links{display:grid;grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:380px){
+  .links a{font-size:13px;gap:5px}
+  .paper{gap:4px}
+}
