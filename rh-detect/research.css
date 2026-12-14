@@ -178,9 +178,7 @@ h1{font-size:16vw}
   .delta{margin-inline:-6px}
 }
 @media(prefers-reduced-motion:no-preference){
-  @keyframes rise{from{opacity:.65;transform:translateY(9px)}}
   @keyframes extend{from{transform:scaleX(0)}}
-  .arrived:is(h2){animation:rise .35s ease-out}
   .arrived .row i,.arrived .bar{transform-origin:left}
   .arrived :is(.row i,.bar,.drow i){animation:extend .48s cubic-bezier(.2,.65,.3,1)}
   .row i,.drow i{transition:width .22s ease-out}

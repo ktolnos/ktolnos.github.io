@@ -89,5 +89,5 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       reveal.unobserve(entry.target);
     }
   }, {rootMargin: '0px 0px -5% 0px'});
-  document.querySelectorAll('section h2, .plot, .pair').forEach(el => reveal.observe(el));
+  document.querySelectorAll('.plot, .pair').forEach(el => reveal.observe(el));
 }
