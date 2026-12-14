@@ -48,8 +48,18 @@ summary{cursor:pointer;font-weight:bold;padding:10px 0}
 .scroll{overflow:auto}
 table{border-spacing:0;width:100%;text-align:left}
 th,td{padding:12px;border-bottom:1px solid var(--line)}
-.scroll th{min-width:100px}
-.scroll tbody th{min-width:205px}
+.scroll table{table-layout:fixed;min-width:846px;background:white;font-size:clamp(12px,1.11vw,14px);text-align:center}
+.scroll caption{text-transform:none;letter-spacing:0;font:15px/1.45 Arial,sans-serif;color:#474942;padding:6px 0 14px}
+.scroll :is(th,td){padding:8px 2px;border:1px solid var(--paper);line-height:1.18}
+.scroll thead th{background:#ece9f0;font-size:clamp(11px,1vw,13px)}
+.scroll thead tr:first-child th{background:#34263a;color:white}
+.scroll [rowspan],.scroll tbody th{width:22%;text-align:left;padding-left:9px;position:sticky;left:0}
+.scroll tbody th{background:#f0eee8;font-size:.96em}
+.scroll td{background:color-mix(in srgb,#6d247a var(--shade),white);font-size:1.06em}
+.scroll .best{font-weight:bold;color:#27142b}
+.scroll tbody tr:hover{outline:2px solid #6d247a;outline-offset:-2px}
+details small{margin-top:10px}
+@media(max-width:760px){.scroll [rowspan],.scroll tbody th{width:134px}}
 caption{text-align:left;padding:18px 0}
 .night{background:var(--ink);color:var(--paper)}
 .night section,.night+section{border:0}
@@ -59,8 +69,19 @@ caption{text-align:left;padding:18px 0}
 article{border-block:1px solid #585a54;padding:28px 0;display:flex;flex-direction:column}
 h3{font-size:clamp(25px,2.6vw,36px);letter-spacing:-.035em;line-height:1.2;margin:20px 0}
 article p{font-size:17px;margin-bottom:20px}
-article strong{margin-top:auto;font-size:58px;letter-spacing:-.06em}
-.range{background:linear-gradient(to right,#50514c var(--left),var(--hot) var(--left) calc(var(--left) + var(--width)),#50514c 0);height:16px}
+.rate{margin-top:auto;line-height:1.2;display:flex;align-items:center;gap:6px;text-wrap:balance}
+.rate strong{display:inline-block;font-size:54px;letter-spacing:-.05em;margin-right:6px}
+.interval{margin:43px 6px 0;font:bold 14px monospace}
+.track{height:28px;position:relative;background:#40423d}
+.bar{height:100%;width:var(--mean);background:var(--hot)}
+.whisker{position:absolute;top:50%;left:var(--low);right:calc(100% - var(--high));height:3px;transform:translateY(-50%);background:white;box-shadow:0 0 0 1px #1c1e1b}
+.whisker span{position:absolute;bottom:22px;transform:translateX(-50%)}
+.whisker span:last-child{left:100%}
+.whisker span:after{content:"";position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 10px);width:3px;height:21px;background:white;box-shadow:0 0 0 1px #1c1e1b}
+.ticks{display:flex;justify-content:space-between;color:#cccec6;font:12px monospace;margin-top:10px}
+.ticks span{width:0;display:flex;justify-content:center}
+.ticks span:first-child{justify-content:start}
+.ticks span:last-child{justify-content:end}
 .matrix{table-layout:fixed;text-align:center;padding:8px;border-spacing:5px}
 .matrix th:first-child{text-align:left}
 .matrix td{font:bold clamp(18px,3vw,36px) monospace;border:0;background:#efefe9}
