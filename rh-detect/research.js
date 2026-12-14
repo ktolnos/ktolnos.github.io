@@ -8,7 +8,9 @@ document.querySelectorAll('.toolbar label').forEach(label => label.hidden = fals
 const picker = document.querySelector('.plot select');
 picker.addEventListener('change', () => {
   const scores = judges[picker.value];
-  document.querySelector('#summary strong').textContent = scores[0];
+  document.querySelectorAll('#summary strong').forEach((value, i) => {
+    value.textContent = scores[i];
+  });
   document.querySelectorAll('.row').forEach((row, index) => {
     const value = scores[index + 3];
     row.querySelector('i').style.width = (Number(value) - .5) * 200 + '%';
